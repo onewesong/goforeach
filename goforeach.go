@@ -13,7 +13,7 @@ import (
 	"strings"
 	"sync"
 
-	"golang.org/x/crypto/ssh/terminal"
+	"golang.org/x/term"
 	kingpin "gopkg.in/alecthomas/kingpin.v2"
 )
 
@@ -52,11 +52,11 @@ func replaceCmd(cmd string, input string) string {
 }
 
 func isTerminal() bool {
-	return terminal.IsTerminal(int(os.Stdin.Fd()))
+	return term.IsTerminal(int(os.Stdin.Fd()))
 }
 
 func main() {
-	app.Version("0.0.8")
+	app.Version("0.1.0")
 	app.HelpFlag.Short('h')
 	app.Parse(os.Args[1:])
 
